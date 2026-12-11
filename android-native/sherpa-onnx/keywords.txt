@@ -1,0 +1,6 @@
+# SHADOW AI (com.shadow.ai) — Sherpa-ONNX Open-Vocabulary Keyword Configuration
+# Model: sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01 (INT8 quantized, Apache-2.0)
+# Verified against bundled tokens.txt (500 tokens) and SentencePiece bpe.model:
+#   "HEY" -> ▁HE Y
+#   "SHADOW" -> ▁SHA D OW
+▁HE Y ▁SHA D OW :1.5 #0.35 @HEY_SHADOW

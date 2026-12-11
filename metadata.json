@@ -1,0 +1,6 @@
+{
+  "name": "SHADOW AI",
+  "description": "Personal AI assistant with a black and crimson JARVIS-inspired 3D interface, hybrid architecture, and Android Capacitor readiness.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

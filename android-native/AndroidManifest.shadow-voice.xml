@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SHADOW AI (com.shadow.ai) — Phase 5 Part E Android Manifest Overlay
+  Merge into android/app/src/main/AndroidManifest.xml when building APK via Android Studio.
+  Follows least-privilege principle: only mic, foreground service mic type, and notification permissions.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required for Voice Input & Offline "Hey Shadow" Wake-Word Detection -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Required on Android 9+ (API 28+) for Foreground Services -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Mandatory on Android 14+ (API 34+) when a Foreground Service accesses the microphone -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- Mandatory on Android 13+ (API 33+) to show the persistent mic privacy notification -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <!-- Always-visible notification Foreground Service for offline Sherpa-ONNX wake word -->
+        <service
+            android:name="com.shadow.ai.voice.ShadowWakeWordService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+    </application>
+
+</manifest>

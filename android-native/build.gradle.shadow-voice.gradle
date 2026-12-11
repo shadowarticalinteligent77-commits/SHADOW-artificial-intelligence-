@@ -1,0 +1,30 @@
+// SHADOW AI (com.shadow.ai) — Phase 6 Gradle Overlay for android/app/build.gradle
+// Target device: Vivo Y29 5G (6GB RAM, ARM64, Android 14/15)
+
+android {
+    namespace = "com.shadow.ai"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId "com.shadow.ai"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "0.6.0"
+
+        ndk {
+            // Restrict to real Android ARM ABIs to keep APK lean for Vivo Y29 5G
+            abiFilters "arm64-v8a", "armeabi-v7a"
+        }
+    }
+
+    androidResources {
+        // Keep ONNX neural models and token/keyword files uncompressed for AssetManager loading
+        noCompress += ["onnx", "ort", "txt", "bin"]
+    }
+}
+
+dependencies {
+    // Offline Apache-2.0 Sherpa-ONNX AAR (download sherpa-onnx-2.0.4.aar into android/app/libs/)
+    implementation files("libs/sherpa-onnx-2.0.4.aar")
+}
